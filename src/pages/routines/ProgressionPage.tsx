@@ -3,17 +3,121 @@ import { Link, useParams } from 'react-router-dom'
 import { NoteBlock } from '../../components/routines/NoteBlock'
 import { TempoPanel } from '../../components/routines/TempoPanel'
 import { getInstrument } from '../../fretboard/instrument'
-import { fillEvents, positionWindowFor } from '../../routines/build'
+import { fillEvents, positionWindowFor, type FillResult } from '../../routines/build'
+import { buildScaleMap, keyRootPc, scaleContentId } from '../../exercises/scaleMap'
+import { getContent } from '../../theory/content'
 import {
   ALL_POSITIONS,
   fillsForProgression,
   getPosition,
   getProgression,
 } from '../../routines/data'
+import type { Fill, Position } from '../../routines/types'
 import { useAppStore } from '../../state/store'
 import { NotFoundInline } from './NotFoundInline'
 
 const positionMap = new Map(ALL_POSITIONS.map((position) => [position.id, position]))
+
+interface FillCardProps {
+  fill: Fill
+  result: FillResult
+  position?: Position
+  instrument: ReturnType<typeof getInstrument>
+  map: ReturnType<typeof buildScaleMap>
+  progressionName: string
+}
+
+function FillCard({ fill, result, position, instrument, map, progressionName }: FillCardProps) {
+  const [activeGroup, setActiveGroup] = useState(0)
+
+  useEffect(() => {
+    setActiveGroup(0)
+  }, [fill.id, result.key])
+
+  const playbackNotes = useMemo(
+    () =>
+      result.events.map((event) => ({
+        midi: event.midi,
+        beat: event.beat,
+        durationBeats: event.durationBeats,
+      })),
+    [result.events],
+  )
+
+  const boundaries = useMemo(
+    () => fill.groups.map((_, index) => ({ beat: index * 2, index })),
+    [fill.groups],
+  )
+
+  return (
+    <section className="rounded-xl border border-zinc-800/80 bg-panel p-4">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="text-lg font-semibold text-zinc-100">{fill.name}</h2>
+          <p className="mt-1 max-w-2xl text-sm text-zinc-400">{fill.description}</p>
+        </div>
+        <div className="flex flex-wrap gap-1.5 text-[11px]">
+          <span className="rounded bg-zinc-900 px-2 py-1 text-zinc-300">
+            Start {position?.shortName ?? fill.startPosition}
+          </span>
+          <span className="rounded bg-zinc-900 px-2 py-1 font-mono text-zinc-300">
+            target {fill.target}
+          </span>
+          <span
+            className={`rounded px-2 py-1 ${
+              result.resolves
+                ? 'bg-emerald-500/10 text-emerald-300'
+                : 'bg-amber-500/10 text-amber-300'
+            }`}
+          >
+            {result.resolves ? 'resolves' : 'check target'}
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-4">
+        <NoteBlock
+          events={result.events}
+          windowStart={0}
+          windowEnd={instrument.frets}
+          totalBeats={result.totalBeats}
+          bars={result.bars}
+          bands={
+            position
+              ? [
+                  {
+                    startFret: positionWindowFor(position).start,
+                    endFret: positionWindowFor(position).end,
+                    label: position.shortName,
+                    active: true,
+                  },
+                ]
+              : undefined
+          }
+          activeSegment={activeGroup}
+          mapNotes={map}
+          caption={`${fill.groups.length} chord groups · one chord per half bar · key ${result.key}. Dimmed notes are not the current group.`}
+        />
+      </div>
+
+      <div className="mt-4">
+        <TempoPanel
+          focus={fill.id}
+          label={`${progressionName} — ${fill.name}`}
+          notes={playbackNotes}
+          totalBeats={result.totalBeats}
+          boundaries={boundaries}
+          onActiveIndex={setActiveGroup}
+          onStopped={() => setActiveGroup(0)}
+        />
+      </div>
+
+      <p className="mt-3 text-xs text-zinc-500">
+        <span className="text-zinc-400">Variation:</span> {fill.variation}
+      </p>
+    </section>
+  )
+}
 
 export function ProgressionPage() {
   const { id = '' } = useParams()
@@ -36,6 +140,12 @@ export function ProgressionPage() {
       return { fill, result, position }
     })
   }, [progression, fills, keyName, instrument])
+
+  const map = useMemo(() => {
+    if (!progression) return []
+    const content = getContent(scaleContentId(progression.scale))
+    return buildScaleMap(keyRootPc(keyName), content.intervals, instrument)
+  }, [progression, keyName, instrument])
 
   if (!progression) return <NotFoundInline label="Progression" />
 
@@ -82,70 +192,19 @@ export function ProgressionPage() {
       </div>
 
       <div className="flex flex-col gap-6">
-        {resolved.map(({ fill, result, position }) => {
-          if (!result) return null
-          const frets = result.events.map((event) => event.fret)
-          const windowStart = Math.min(position?.box[0] ?? 0, ...frets)
-          const windowEnd = Math.max(position?.box[1] ?? instrument.frets, ...frets)
-          return (
-            <section key={fill.id} className="rounded-xl border border-zinc-800/80 bg-panel p-4">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <h2 className="text-lg font-semibold text-zinc-100">{fill.name}</h2>
-                  <p className="mt-1 max-w-2xl text-sm text-zinc-400">{fill.description}</p>
-                </div>
-                <div className="flex flex-wrap gap-1.5 text-[11px]">
-                  <span className="rounded bg-zinc-900 px-2 py-1 text-zinc-300">
-                    Start {position?.shortName ?? fill.startPosition}
-                  </span>
-                  <span className="rounded bg-zinc-900 px-2 py-1 font-mono text-zinc-300">
-                    target {fill.target}
-                  </span>
-                  <span
-                    className={`rounded px-2 py-1 ${
-                      result.resolves
-                        ? 'bg-emerald-500/10 text-emerald-300'
-                        : 'bg-amber-500/10 text-amber-300'
-                    }`}
-                  >
-                    {result.resolves ? 'resolves' : 'check target'}
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-4">
-                <NoteBlock
-                  events={result.events}
-                  windowStart={windowStart}
-                  windowEnd={windowEnd}
-                  totalBeats={result.totalBeats}
-                  bars={result.bars}
-                  bands={
-                    position
-                      ? [
-                          {
-                            startFret: positionWindowFor(position).start,
-                            endFret: positionWindowFor(position).end,
-                            label: position.shortName,
-                            active: true,
-                          },
-                        ]
-                      : undefined
-                  }
-                  caption={`${fill.groups.length} chord groups · one chord per half bar · key ${result.key}.`}
-                />
-              </div>
-
-              <div className="mt-4">
-                <TempoPanel focus={fill.id} label={`${progression.name} — ${fill.name}`} />
-              </div>
-
-              <p className="mt-3 text-xs text-zinc-500">
-                <span className="text-zinc-400">Variation:</span> {fill.variation}
-              </p>
-            </section>
-          )
-        })}
+        {resolved.map(({ fill, result, position }) =>
+          result ? (
+            <FillCard
+              key={fill.id}
+              fill={fill}
+              result={result}
+              position={position}
+              instrument={instrument}
+              map={map}
+              progressionName={progression.name}
+            />
+          ) : null,
+        )}
       </div>
 
       <Link to="/fills" className="text-sm text-brass hover:underline">

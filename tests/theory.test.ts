@@ -174,8 +174,9 @@ describe('playable positions', () => {
     })
     expect(resolved.segments.map((segment) => `${segment.startFret}-${segment.endFret}`)).toEqual([
       '2-5',
-      '12-16',
-      '14-17',
+      '6-10',
+      '10-14',
+      '13-17',
     ])
     expect(resolved.events[0]).toMatchObject({ note: 'C2', string: 1, fret: 3 })
     expect(resolved.events[resolved.events.length - 1]).toMatchObject({

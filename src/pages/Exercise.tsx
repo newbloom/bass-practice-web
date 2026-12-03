@@ -22,6 +22,7 @@ import { positionWindows } from '../fretboard/place'
 import { DEFAULT_RUN, DEFAULT_TEMPO, useAppStore, type LabelMode } from '../state/store'
 import { ALL_KEYS } from '../theory/notes'
 import { getContent } from '../theory/content'
+import { buildMapForContent } from '../exercises/scaleMap'
 
 const LABEL_OPTIONS: { value: LabelMode; label: string }[] = [
   { value: 'degree', label: 'Scale degrees' },
@@ -149,6 +150,7 @@ export function Exercise() {
   const [playbackLoop, setPlaybackLoop] = useState(false)
   const [speedTrainer, setSpeedTrainer] = useState(false)
   const [targetBpm, setTargetBpm] = useState(120)
+  const [activeSegment, setActiveSegment] = useState(0)
 
   useEffect(() => {
     if (!def) return
@@ -160,6 +162,7 @@ export function Exercise() {
 
   useEffect(() => {
     setActiveCycle(0)
+    setActiveSegment(0)
   }, [lastKey, octaves, instrument.id, runActive, runConfig.from, runConfig.to, runConfig.passes])
 
   const positions = useMemo<PositionAnchor[]>(() => {
@@ -199,6 +202,11 @@ export function Exercise() {
     if (!runActive || !isScale || !def || positions.length === 0) return null
     return buildRun(def, positions, lastKey, instrument, octaves, runConfig)
   }, [runActive, isScale, def, positions, lastKey, instrument, octaves, runConfig])
+
+  const scaleMap = useMemo(() => {
+    if (!isScale || !content) return undefined
+    return buildMapForContent(lastKey, content, instrument)
+  }, [isScale, content, lastKey, instrument])
 
   const activeCycleData = run?.cycles[activeCycle] ?? run?.cycles[0]
   const activePositionIndex = run
@@ -315,10 +323,11 @@ export function Exercise() {
     : undefined
 
   const staticBands: FretboardBand[] = isScale
-    ? resolved.segments.map((segment) => ({
+    ? resolved.segments.map((segment, index) => ({
         startFret: segment.startFret,
         endFret: segment.endFret,
         label: ordinalPosition(segment.startFret),
+        active: index === activeSegment,
       }))
     : []
 
@@ -337,12 +346,16 @@ export function Exercise() {
   const eventFrets = resolved.events.map((event) => event.fret)
   const eventStart = eventFrets.length ? Math.min(...eventFrets) : resolved.windowStart
   const eventEnd = eventFrets.length ? Math.max(...eventFrets) : resolved.windowEnd
-  const fretboardStart = run
-    ? Math.min(...fretboardBands.map((band) => band.startFret))
-    : Math.min(resolved.windowStart, eventStart)
-  const fretboardEnd = run
-    ? Math.max(...fretboardBands.map((band) => band.endFret))
-    : Math.max(resolved.windowEnd, eventEnd)
+  const fretboardStart = isScale
+    ? 0
+    : run
+      ? Math.min(...fretboardBands.map((band) => band.startFret))
+      : Math.min(resolved.windowStart, eventStart)
+  const fretboardEnd = isScale
+    ? instrument.frets
+    : run
+      ? Math.max(...fretboardBands.map((band) => band.endFret))
+      : Math.max(resolved.windowEnd, eventEnd)
 
   const playbackNotes =
     run && run.cycles.length > 0
@@ -354,6 +367,10 @@ export function Exercise() {
         }))
   const playbackTotalBeats = run ? run.totalBeats : resolved.totalBeats
   const cycleBoundaries = run ? runCycleBoundaries(run) : undefined
+  const staticSegmentBoundaries = isScale
+    ? resolved.segments.map((segment, index) => ({ beat: segment.startBeat, index }))
+    : undefined
+  const transportBoundaries = cycleBoundaries ?? staticSegmentBoundaries
   const loopPlayback = run ? run.config.loop : playbackLoop
   const exerciseKey = run
     ? `${def.id}:run:${lastKey}:${octaves}:${run.config.from}:${run.config.to}:${run.config.passes}:${run.config.loop}:${instrument.id}`
@@ -655,9 +672,15 @@ export function Exercise() {
           onSpeedTrainerChange={setSpeedTrainer}
           targetBpm={targetBpm}
           onTargetBpmChange={setTargetBpm}
-          cycleBoundaries={cycleBoundaries}
-          onCycle={(index) => setActiveCycle(index)}
-          onStopped={() => setActiveCycle(0)}
+          cycleBoundaries={transportBoundaries}
+          onCycle={(index) => {
+            if (run) setActiveCycle(index)
+            else setActiveSegment(index)
+          }}
+          onStopped={() => {
+            setActiveCycle(0)
+            setActiveSegment(0)
+          }}
         />
       </div>
 
@@ -675,6 +698,12 @@ export function Exercise() {
               <span className="inline-block h-2.5 w-2.5 rounded-full bg-stone-300" />
               chord / scale tone
             </span>
+            {isScale && (
+              <span className="flex items-center gap-1.5">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-stone-600" />
+                scale map
+              </span>
+            )}
           </div>
         </div>
         <Fretboard
@@ -686,7 +715,8 @@ export function Exercise() {
           leftHanded={settings.leftHanded}
           showFretNumbers={settings.showFretNumbers}
           bands={fretboardBands}
-          activeSegment={run ? activeCycleData?.positionIndex : undefined}
+          activeSegment={run ? activeCycleData?.positionIndex : isScale ? activeSegment : undefined}
+          mapNotes={scaleMap}
         />
       </section>
 
@@ -718,10 +748,10 @@ export function Exercise() {
           {def.description} Practise it slowly at first, then use the speed trainer to
           add four BPM every two bars.
           {isScale
-            ? ' Fingering follows a four-fret hand position, with a dotted ring marking a fifth-fret stretch.'
+            ? ' Fingering follows a four-fret hand position, with a dotted ring marking a fifth-fret stretch. The muted dots are the full scale map; the bright notes are the current position.'
             : ''}
           {isScale && octaves === 2
-            ? ' Two-octave runs shift positions where needed; the bands show each hand position.'
+            ? ' Two-octave runs walk the nearest hand position at each shift, so the bands stay within four frets of each other.'
             : ''}
         </p>
         <p className="mt-2 text-xs text-zinc-600">

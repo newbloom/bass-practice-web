@@ -47,6 +47,13 @@ directly, and `tests/routines.test.ts` asserts the fills resolve and stay in ran
 - **Drills** — the exercise library with fretboard, tab, metronome, looping and the
   speed trainer.
 
+Playback is shared across all three exercise views: drills, positions/pairs and fills
+use the same synth, click, loop and speed trainer. The fretboard dims everything
+outside the current hand position or chord group as playback moves through it.
+Scale exercises also draw the **full scale map**: every playable location of every
+scale tone across the neck, with the current position lit over the muted reference
+dots.
+
 ## How it fits together
 
 ```
@@ -81,6 +88,8 @@ The routine flow:
 
 - Scale positions are root-anchored for the drill exercises; the routine book uses
   the authored CAGED boxes.
+- The two-octave shift planner only moves the hand four frets at a time, so runs walk
+  adjacent positions instead of leaping up the neck.
 - Triads, arpeggios and interval drills still use the simpler window placement.
 - The shift planner is tuned for major/minor/pentatonic shapes. A per-exercise
   override map lives in `src/exercises/overrides.ts`.

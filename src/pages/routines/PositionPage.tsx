@@ -4,6 +4,8 @@ import { NoteBlock } from '../../components/routines/NoteBlock'
 import { TempoPanel } from '../../components/routines/TempoPanel'
 import { getInstrument } from '../../fretboard/instrument'
 import { positionEvents, totalBars } from '../../routines/build'
+import { buildMapForContent } from '../../exercises/scaleMap'
+import { getContent } from '../../theory/content'
 import { getPair, getPosition, UPPER_POSITIONS, POSITIONS } from '../../routines/data'
 import { useAppStore } from '../../state/store'
 import { NotFoundInline } from './NotFoundInline'
@@ -17,6 +19,19 @@ export function PositionPage() {
   const events = useMemo(
     () => (position ? positionEvents(position, instrument) : []),
     [position, instrument],
+  )
+  const map = useMemo(
+    () => buildMapForContent('C', getContent('major'), instrument),
+    [instrument],
+  )
+  const playbackNotes = useMemo(
+    () =>
+      events.map((event) => ({
+        midi: event.midi,
+        beat: event.beat,
+        durationBeats: event.durationBeats,
+      })),
+    [events],
   )
 
   if (!position) return <NotFoundInline label="Position" />
@@ -66,15 +81,21 @@ export function PositionPage() {
 
       <NoteBlock
         events={events}
-        windowStart={position.box[0]}
-        windowEnd={position.box[1]}
+        windowStart={0}
+        windowEnd={instrument.frets}
         totalBeats={events.length * 0.5}
         bars={totalBars(events)}
         bands={[{ startFret: position.core[0], endFret: position.core[1], label: 'core', active: true }]}
-        caption="C major up and back down inside the shape. Root notes are highlighted."
+        mapNotes={map}
+        caption="C major across the neck. Small dots are the full scale map; the bright notes are this shape."
       />
 
-      <TempoPanel focus={position.id} label={position.name} />
+      <TempoPanel
+        focus={position.id}
+        label={position.name}
+        notes={playbackNotes}
+        totalBeats={events.length * 0.5}
+      />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <section className="rounded-xl border border-zinc-800/80 bg-panel p-4">

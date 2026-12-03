@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { NoteBlock } from '../../components/routines/NoteBlock'
 import { TempoPanel } from '../../components/routines/TempoPanel'
 import { getInstrument } from '../../fretboard/instrument'
 import { eventsToBands, pairEvents, totalBars } from '../../routines/build'
+import { buildMapForContent } from '../../exercises/scaleMap'
+import { getContent } from '../../theory/content'
 import { getPair, getPosition } from '../../routines/data'
 import type { PairDirection } from '../../routines/types'
 import { useAppStore } from '../../state/store'
@@ -17,16 +19,39 @@ export function PairPage() {
   const instrumentId = useAppStore((state) => state.settings.instrumentId)
   const instrument = getInstrument(instrumentId)
   const [direction, setDirection] = useState<PairDirection>('up-down')
+  const [activeSegment, setActiveSegment] = useState(0)
 
   const events = useMemo(() => {
     if (!pair || !lower || !upper) return []
     return pairEvents(pair, lower, upper, instrument, direction)
   }, [pair, lower, upper, instrument, direction])
 
+  const map = useMemo(
+    () => buildMapForContent('C', getContent('major'), instrument),
+    [instrument],
+  )
+
+  const playbackNotes = useMemo(
+    () =>
+      events.map((event) => ({
+        midi: event.midi,
+        beat: event.beat,
+        durationBeats: event.durationBeats,
+      })),
+    [events],
+  )
+
+  const shiftBeat = useMemo(() => {
+    const firstUpper = events.find((event) => event.segmentIndex === 1)
+    return firstUpper ? firstUpper.beat : undefined
+  }, [events])
+
+  useEffect(() => {
+    setActiveSegment(0)
+  }, [direction, pair?.id, instrument.id])
+
   if (!pair || !lower || !upper) return <NotFoundInline label="Pair" />
 
-  const windowStart = Math.min(lower.box[0], upper.box[0])
-  const windowEnd = Math.max(lower.box[1], upper.box[1])
   const bands = eventsToBands(events, lower, upper)
 
   return (
@@ -66,11 +91,13 @@ export function PairPage() {
 
       <NoteBlock
         events={events}
-        windowStart={windowStart}
-        windowEnd={windowEnd}
+        windowStart={0}
+        windowEnd={instrument.frets}
         totalBeats={events.length * 0.5}
         bars={totalBars(events)}
         bands={bands}
+        activeSegment={activeSegment}
+        mapNotes={map}
         caption={
           direction === 'up-down'
             ? `${lower.shortName} ascending, then ${upper.shortName} descending.`
@@ -78,7 +105,17 @@ export function PairPage() {
         }
       />
 
-      <TempoPanel focus={`${pair.id}:${direction}`} label={`${pair.name} (${direction})`} />
+      <TempoPanel
+        focus={`${pair.id}:${direction}`}
+        label={`${pair.name} (${direction})`}
+        notes={playbackNotes}
+        totalBeats={events.length * 0.5}
+        boundaries={
+          shiftBeat === undefined ? undefined : [{ beat: shiftBeat, index: 1 }]
+        }
+        onActiveIndex={setActiveSegment}
+        onStopped={() => setActiveSegment(0)}
+      />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <section className="rounded-xl border border-zinc-800/80 bg-panel p-4">

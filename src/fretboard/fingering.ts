@@ -31,7 +31,7 @@ export interface PlanOptions {
   maxShiftDistance?: number
 }
 
-const DEFAULT_MAX_SHIFT = 12
+const DEFAULT_MAX_SHIFT = 4
 const WINDOW_WIDTH = 5 // four frets plus one stretch fret
 
 interface Candidate {
@@ -134,14 +134,14 @@ function chooseShiftStart(
     const distance = Math.abs(start - currentStart)
     const wrongDirection =
       (direction > 0 && start < currentStart) || (direction < 0 && start > currentStart)
-        ? 5
+        ? 8
         : 0
     const onlyStretch = currentCandidates.every(
       (candidate) => candidate.fret > start + 3,
     )
 
     const score =
-      -coverage * 8 + distance * 1.1 + wrongDirection + (onlyStretch ? 2 : 0)
+      -coverage * 20 + distance * 6 + wrongDirection + (onlyStretch ? 4 : 0)
 
     if (score < bestScore || (score === bestScore && distance < Math.abs((bestStart ?? start) - currentStart))) {
       bestScore = score

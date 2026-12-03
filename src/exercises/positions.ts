@@ -55,7 +55,7 @@ export function playablePositions(
 ): PositionAnchor[] {
   const rootPc = parseNote(root)
   const preferFlat = root.includes('b')
-  const offsets = buildOffsets(content, def.pattern, octaves, def.direction)
+  const offsets = buildOffsets(content, def.pattern, octaves, 'asc')
   if (offsets[0] !== 0) return []
 
   const openMidis = instrument.strings.map((string) => string.midi)

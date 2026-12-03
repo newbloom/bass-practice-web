@@ -1,5 +1,6 @@
 import type { Instrument } from '../fretboard/instrument'
 import type { ResolvedNote } from '../exercises/types'
+import type { MapNote } from '../exercises/scaleMap'
 import type { LabelMode } from '../state/store'
 import { intervalShort } from '../theory/notes'
 
@@ -21,6 +22,8 @@ interface FretboardProps {
   bands?: FretboardBand[]
   /** When set, notes from other segments are dimmed. */
   activeSegment?: number
+  /** Every scale tone on the neck, drawn behind the active notes. */
+  mapNotes?: MapNote[]
 }
 
 const INLAY_FRETS = new Set([3, 5, 7, 9, 12, 15, 17, 19, 21, 24])
@@ -37,6 +40,7 @@ export function Fretboard({
   showFretNumbers,
   bands,
   activeSegment,
+  mapNotes,
 }: FretboardProps) {
   const stringCount = instrument.strings.length
   const rowGap = 26
@@ -229,6 +233,23 @@ export function Fretboard({
               {fret}
             </text>
           ))}
+
+        {/* Scale map: every tone on the neck as a muted reference dot */}
+        {mapNotes?.map((note) => {
+          if (note.fret < windowStart || note.fret > windowEnd) return null
+          const active = markers.has(`${note.string}:${note.fret}`)
+          if (active) return null
+          return (
+            <circle
+              key={`map-${note.string}:${note.fret}`}
+              cx={fretX(note.fret)}
+              cy={stringY(note.string)}
+              r={3.6}
+              fill={note.isRoot ? '#7a5c32' : '#4a453e'}
+              opacity={0.65}
+            />
+          )
+        })}
 
         {/* Notes */}
         {Array.from(markers.values()).map((event) => {

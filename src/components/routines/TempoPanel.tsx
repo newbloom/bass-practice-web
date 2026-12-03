@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
-import { playExercise, stopPlayback } from '../../audio/player'
+import { useState, type ReactNode } from 'react'
+import { TransportBar } from '../TransportBar'
+import type { PlaybackNote } from '../../audio/player'
 import { ROUTINES } from '../../routines/data'
 import { nextTempo, previousTempo } from '../../routines/rotation'
 import { DEFAULT_ROUTINE_TEMPO, useRoutineStore } from '../../routines/store'
@@ -7,51 +8,34 @@ import { DEFAULT_ROUTINE_TEMPO, useRoutineStore } from '../../routines/store'
 interface TempoPanelProps {
   focus: string
   label: string
+  notes?: PlaybackNote[]
+  totalBeats?: number
+  boundaries?: { beat: number; index: number }[]
+  onActiveIndex?: (index: number) => void
+  onStopped?: () => void
+  children?: ReactNode
 }
 
-export function TempoPanel({ focus, label }: TempoPanelProps) {
+export function TempoPanel({
+  focus,
+  label,
+  notes = [],
+  totalBeats = 4,
+  boundaries,
+  onActiveIndex,
+  onStopped,
+  children,
+}: TempoPanelProps) {
   const bpm = useRoutineStore((state) => state.tempo[focus] ?? DEFAULT_ROUTINE_TEMPO)
   const passes = useRoutineStore((state) => state.passes[focus] ?? 0)
   const setTempo = useRoutineStore((state) => state.setTempo)
   const recordPass = useRoutineStore((state) => state.recordPass)
   const promote = useRoutineStore((state) => state.promote)
   const resetPasses = useRoutineStore((state) => state.resetPasses)
-  const [playing, setPlaying] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => () => stopPlayback(), [])
-
-  const play = async () => {
-    setError(null)
-    try {
-      if (playing) {
-        stopPlayback()
-        setPlaying(false)
-        return
-      }
-      await playExercise([], {
-        bpm,
-        loop: true,
-        metronome: true,
-        speedTrainer: false,
-        targetBpm: bpm,
-        totalBeats: 4,
-      })
-      setPlaying(true)
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Could not start audio')
-      setPlaying(false)
-    }
-  }
-
-  const adjust = (delta: number) => {
-    const next = Math.min(200, Math.max(40, bpm + delta))
-    setTempo(focus, next)
-    if (playing) {
-      stopPlayback()
-      setPlaying(false)
-    }
-  }
+  const [metronome, setMetronome] = useState(true)
+  const [loop, setLoop] = useState(false)
+  const [speedTrainer, setSpeedTrainer] = useState(false)
+  const [targetBpm, setTargetBpm] = useState(120)
 
   const up = nextTempo(bpm)
   const down = previousTempo(bpm)
@@ -59,39 +43,14 @@ export function TempoPanel({ focus, label }: TempoPanelProps) {
 
   return (
     <div className="rounded-xl border border-zinc-800/80 bg-panel p-4">
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-xs uppercase tracking-wide text-zinc-500">Tempo</p>
-          <p className="font-mono text-2xl font-semibold text-zinc-100">
-            {bpm} <span className="text-sm text-zinc-500">BPM</span>
+          <p className="text-xs uppercase tracking-wide text-zinc-500">Play along</p>
+          <p className="text-sm text-zinc-300">
+            {label} · <span className="font-mono text-zinc-100">{bpm} BPM</span>
           </p>
         </div>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            onClick={() => adjust(-4)}
-            className="rounded-md border border-zinc-700 px-2.5 py-1.5 text-sm text-zinc-300 hover:border-zinc-500"
-            aria-label="Decrease tempo"
-          >
-            −4
-          </button>
-          <button
-            type="button"
-            onClick={() => adjust(4)}
-            className="rounded-md border border-zinc-700 px-2.5 py-1.5 text-sm text-zinc-300 hover:border-zinc-500"
-            aria-label="Increase tempo"
-          >
-            +4
-          </button>
-          <button
-            type="button"
-            onClick={play}
-            className="rounded-md bg-brass px-3 py-1.5 text-sm font-semibold text-zinc-950 hover:bg-brass-dim"
-          >
-            {playing ? 'Stop' : 'Click'}
-          </button>
-        </div>
-        <div className="ml-auto flex items-center gap-2 text-sm">
+        <div className="flex items-center gap-2 text-sm">
           <span className="text-zinc-500">Clean passes</span>
           <span className="font-mono text-zinc-100">{passes}/3</span>
           <button
@@ -103,6 +62,27 @@ export function TempoPanel({ focus, label }: TempoPanelProps) {
           </button>
         </div>
       </div>
+
+      <TransportBar
+        notes={notes}
+        totalBeats={totalBeats}
+        exerciseKey={focus}
+        bpm={bpm}
+        onBpmChange={(value) =>
+          setTempo(focus, Math.min(260, Math.max(40, Math.round(value) || 40)))
+        }
+        metronome={metronome}
+        onMetronomeChange={setMetronome}
+        loop={loop}
+        onLoopChange={setLoop}
+        speedTrainer={speedTrainer}
+        onSpeedTrainerChange={setSpeedTrainer}
+        targetBpm={targetBpm}
+        onTargetBpmChange={setTargetBpm}
+        cycleBoundaries={boundaries}
+        onCycle={onActiveIndex}
+        onStopped={onStopped}
+      />
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
         <button
@@ -125,12 +105,8 @@ export function TempoPanel({ focus, label }: TempoPanelProps) {
           Ladder: {ROUTINES.tempoLadder[0]}–{ROUTINES.tempoLadder[ROUTINES.tempoLadder.length - 1]}
         </span>
       </div>
-      {!ready && (
-        <p className="mt-2 text-xs text-zinc-600">
-          {ROUTINES.tempoRule}
-        </p>
-      )}
-      {error && <p className="mt-2 text-xs text-red-400">{error}</p>}
+      {!ready && <p className="mt-2 text-xs text-zinc-600">{ROUTINES.tempoRule}</p>}
+      {children}
     </div>
   )
 }

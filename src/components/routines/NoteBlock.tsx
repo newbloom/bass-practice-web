@@ -1,6 +1,7 @@
 import { Fretboard, type FretboardBand } from '../Fretboard'
 import { Tab } from '../Tab'
 import type { ResolvedNote } from '../../exercises/types'
+import type { MapNote } from '../../exercises/scaleMap'
 import { getInstrument } from '../../fretboard/instrument'
 import { useAppStore } from '../../state/store'
 
@@ -12,6 +13,7 @@ interface NoteBlockProps {
   bars: number
   bands?: FretboardBand[]
   activeSegment?: number
+  mapNotes?: MapNote[]
   caption?: string
 }
 
@@ -23,6 +25,7 @@ export function NoteBlock({
   bars,
   bands,
   activeSegment,
+  mapNotes,
   caption,
 }: NoteBlockProps) {
   const settings = useAppStore((state) => state.settings)
@@ -49,6 +52,7 @@ export function NoteBlock({
           showFretNumbers={settings.showFretNumbers}
           bands={bands}
           activeSegment={activeSegment}
+          mapNotes={mapNotes}
         />
       </div>
       <div className="rounded-xl border border-zinc-800/80 bg-panel p-3">
