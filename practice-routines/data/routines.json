@@ -1,0 +1,209 @@
+{
+  "session": {
+    "singleDayMinutes": 30,
+    "pairDayMinutes": 30,
+    "blocks": [
+      {
+        "name": "Warm-up in the shape",
+        "minutes": 4,
+        "detail": "Chromatic 1-2-3-4, one string at a time."
+      },
+      {
+        "name": "Scale block",
+        "minutes": 8,
+        "detail": "C major, C major pentatonic, straight and in 3rds."
+      },
+      {
+        "name": "Triad block",
+        "minutes": 7,
+        "detail": "Diatonic triads and inversions in the shape."
+      },
+      {
+        "name": "Interval block",
+        "minutes": 5,
+        "detail": "3rds, 4ths, 5ths and octaves."
+      },
+      {
+        "name": "Fill of the week",
+        "minutes": 5,
+        "detail": "One progression, one or two fills, with rhythmic variations."
+      },
+      {
+        "name": "Cool-down",
+        "minutes": 1,
+        "detail": "Slow descending scale; check tension and timing."
+      }
+    ],
+    "pairBlocks": [
+      {
+        "name": "Warm-up",
+        "minutes": 3,
+        "detail": "Chromatic 1-2-3-4 in the lower shape."
+      },
+      {
+        "name": "Pair scales: Up/Down",
+        "minutes": 6,
+        "detail": "Ascend lower, shift, descend upper."
+      },
+      {
+        "name": "Pair scales: Down/Up",
+        "minutes": 6,
+        "detail": "Descend lower, shift, ascend upper."
+      },
+      {
+        "name": "Triads across the pair",
+        "minutes": 5,
+        "detail": "C triad up lower, down upper; then inversions."
+      },
+      {
+        "name": "Intervals across the shift",
+        "minutes": 4,
+        "detail": "Diatonic thirds and fourths through both shapes."
+      },
+      {
+        "name": "Fill of the week",
+        "minutes": 4,
+        "detail": "Apply the progression fill at the shift point."
+      },
+      {
+        "name": "Cool-down",
+        "minutes": 2,
+        "detail": "Slow descending scale in the upper shape."
+      }
+    ],
+    "shortSession": "For a 20-minute day, keep the warm-up, one scale block, one pair direction and one fill. Drop the second pair direction and the interval block.",
+    "longSession": "For a 45-minute day, add a second key, repeat each pair direction twice, and record one clean take of the fill."
+  },
+  "cycle": [
+    {
+      "day": 1,
+      "type": "position",
+      "focus": "p1",
+      "fillProgression": "pop-axis"
+    },
+    {
+      "day": 2,
+      "type": "pair",
+      "focus": "p1-p2",
+      "fillProgression": "pop-axis"
+    },
+    {
+      "day": 3,
+      "type": "position",
+      "focus": "p2",
+      "fillProgression": "three-chord-pop"
+    },
+    {
+      "day": 4,
+      "type": "pair",
+      "focus": "p2-p3",
+      "fillProgression": "three-chord-pop"
+    },
+    {
+      "day": 5,
+      "type": "position",
+      "focus": "p3",
+      "fillProgression": "three-chord-rock"
+    },
+    {
+      "day": 6,
+      "type": "pair",
+      "focus": "p3-p4",
+      "fillProgression": "three-chord-rock"
+    },
+    {
+      "day": 7,
+      "type": "position",
+      "focus": "p4",
+      "fillProgression": "fifties"
+    },
+    {
+      "day": 8,
+      "type": "pair",
+      "focus": "p4-p5",
+      "fillProgression": "fifties"
+    },
+    {
+      "day": 9,
+      "type": "position",
+      "focus": "p5",
+      "fillProgression": "roots-rock"
+    },
+    {
+      "day": 10,
+      "type": "pair",
+      "focus": "p5-p1o",
+      "fillProgression": "roots-rock"
+    }
+  ],
+  "fillRotation": [
+    {
+      "week": 1,
+      "progressionId": "pop-axis",
+      "focus": "Target the next chord's third; keep the line singable."
+    },
+    {
+      "week": 2,
+      "progressionId": "three-chord-pop",
+      "focus": "Make the V-to-IV move the high point."
+    },
+    {
+      "week": 3,
+      "progressionId": "three-chord-rock",
+      "focus": "Use pentatonic and dominant arpeggio language."
+    },
+    {
+      "week": 4,
+      "progressionId": "fifties",
+      "focus": "Aim for guide tones on every chord change."
+    },
+    {
+      "week": 5,
+      "progressionId": "roots-rock",
+      "focus": "Use the flat-seven chord and open strings."
+    },
+    {
+      "week": 6,
+      "progressionId": "minor-pop",
+      "focus": "Resolve the minor line to the relative major."
+    },
+    {
+      "week": 7,
+      "progressionId": "blues",
+      "focus": "Build turnarounds and chromatic approaches."
+    }
+  ],
+  "tempoLadder": [
+    60,
+    64,
+    68,
+    72,
+    76,
+    80,
+    84,
+    88,
+    92,
+    96,
+    100,
+    104,
+    108,
+    112,
+    116,
+    120
+  ],
+  "tempoRule": "Move up one rung only after three clean passes at the current tempo. If the shift is uneven, drop back one rung.",
+  "instruments": [
+    {
+      "id": "pbass",
+      "name": "P Bass",
+      "frets": 20,
+      "scale": "34-inch long scale"
+    },
+    {
+      "id": "mustang",
+      "name": "Mustang Bass",
+      "frets": 19,
+      "scale": "30-inch short scale"
+    }
+  ]
+}

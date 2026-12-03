@@ -1,0 +1,152 @@
+{
+  "referenceKey": "C",
+  "system": "CAGED",
+  "numbering": "CAGED order: C=1, A=2, G=3, E=4, D=5",
+  "positions": [
+    {
+      "id": "p1",
+      "number": 1,
+      "shape": "C",
+      "name": "Position 1 — C Shape",
+      "shortName": "P1 · C",
+      "box": [0, 5],
+      "core": [1, 4],
+      "stretch": 5,
+      "openStrings": true,
+      "roots": [
+        { "note": "C2", "string": "A", "fret": 3 },
+        { "note": "C3", "string": "G", "fret": 5 }
+      ],
+      "character": "Open-position shape. Uses open strings where possible and reaches the fifth-fret C as a stretch.",
+      "mustang": "Both basses use the same notes. The short scale makes the fifth-fret stretch easier.",
+      "pair": "p1-p2"
+    },
+    {
+      "id": "p2",
+      "number": 2,
+      "shape": "A",
+      "name": "Position 2 — A Shape",
+      "shortName": "P2 · A",
+      "box": [2, 6],
+      "core": [2, 5],
+      "stretch": 6,
+      "openStrings": false,
+      "roots": [
+        { "note": "C2", "string": "A", "fret": 3 },
+        { "note": "C3", "string": "G", "fret": 5 }
+      ],
+      "character": "Low-mid shape built around the A-form barre. A clean one-octave C major shape with no open strings.",
+      "mustang": "Comfortable on both basses. The short scale makes the sixth-fret stretch easy.",
+      "pair": "p2-p3"
+    },
+    {
+      "id": "p3",
+      "number": 3,
+      "shape": "G",
+      "name": "Position 3 — G Shape",
+      "shortName": "P3 · G",
+      "box": [4, 8],
+      "core": [4, 7],
+      "stretch": 8,
+      "openStrings": false,
+      "roots": [
+        { "note": "C2", "string": "E", "fret": 8 },
+        { "note": "C3", "string": "G", "fret": 5 }
+      ],
+      "character": "Middle-neck shape with roots on the E and G strings. Compact and useful for fills that cross the neck.",
+      "mustang": "Fits both basses. Watch the string crossing between the D and G strings.",
+      "pair": "p3-p4"
+    },
+    {
+      "id": "p4",
+      "number": 4,
+      "shape": "E",
+      "name": "Position 4 — E Shape",
+      "shortName": "P4 · E",
+      "box": [7, 11],
+      "core": [7, 10],
+      "stretch": 11,
+      "openStrings": false,
+      "roots": [
+        { "note": "C2", "string": "E", "fret": 8 },
+        { "note": "C3", "string": "D", "fret": 10 }
+      ],
+      "character": "Mid-upper barre-feel shape. The root sits on the E string and the octave on the D string.",
+      "mustang": "Fits both basses. The long-scale P Bass benefits from keeping the thumb behind the neck here.",
+      "pair": "p4-p5"
+    },
+    {
+      "id": "p5",
+      "number": 5,
+      "shape": "D",
+      "name": "Position 5 — D Shape",
+      "shortName": "P5 · D",
+      "box": [9, 13],
+      "core": [9, 12],
+      "stretch": 13,
+      "openStrings": false,
+      "roots": [
+        { "note": "C3", "string": "D", "fret": 10 }
+      ],
+      "character": "High-neck shape. Complete scales no longer fit, so this position is used for triads, intervals and fills.",
+      "mustang": "Fits both basses. The 19-fret Mustang has all notes in this box.",
+      "pair": "p5-p1o"
+    }
+  ],
+  "upperPositions": [
+    {
+      "id": "p1o",
+      "number": 1,
+      "shape": "C",
+      "name": "Position 1 Octave — C Shape",
+      "shortName": "P1o · C",
+      "box": [12, 17],
+      "core": [12, 15],
+      "stretch": 17,
+      "openStrings": false,
+      "roots": [
+        { "note": "C3", "string": "A", "fret": 15 },
+        { "note": "C4", "string": "G", "fret": 17 }
+      ],
+      "character": "The C shape one octave above Position 1. A full C major octave fits on both basses.",
+      "mustang": "Fits both basses.",
+      "pair": "p5-p1o"
+    },
+    {
+      "id": "p2o",
+      "number": 2,
+      "shape": "A",
+      "name": "Position 2 Octave — A Shape",
+      "shortName": "P2o · A",
+      "box": [14, 18],
+      "core": [14, 17],
+      "stretch": 18,
+      "openStrings": false,
+      "roots": [
+        { "note": "C3", "string": "A", "fret": 15 },
+        { "note": "C4", "string": "G", "fret": 17 }
+      ],
+      "character": "The A shape one octave above Position 2. A full C major octave fits on both basses.",
+      "mustang": "Fits both basses.",
+      "pair": "p1o-p2o"
+    },
+    {
+      "id": "p3o",
+      "number": 3,
+      "shape": "G",
+      "name": "Position 3 Octave — G Shape",
+      "shortName": "P3o · G",
+      "box": [16, 20],
+      "core": [16, 19],
+      "stretch": 20,
+      "openStrings": false,
+      "roots": [
+        { "note": "C3", "string": "E", "fret": 20 },
+        { "note": "C4", "string": "G", "fret": 17 }
+      ],
+      "character": "Upper G shape. The P Bass can reach the 20th-fret C; the Mustang cannot, so the shape is a fragment there.",
+      "mustang": "Mustang: use the C4 root on the G string and omit the 20th-fret C on the E string.",
+      "pair": "p2o-p3o"
+    }
+  ]
+}

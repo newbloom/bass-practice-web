@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0b0d;
+  --color-panel: #121214;
+  --color-panel-2: #18181b;
+  --color-brass: #e0a458;
+  --color-brass-dim: #a97c43;
+  --color-string: #b8b2a7;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ink);
+  color: #e7e5e4;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-brass) 40%, transparent);
+}
+
+/* Slim scrollbars for wide tab / fretboard views */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f46 transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 999px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-plain {
+    background: #fff !important;
+    border-color: #ddd !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  .print-plain h2,
+  .print-plain p,
+  .print-plain span {
+    color: #111 !important;
+  }
+  .fretboard-svg rect {
+    fill: #fff !important;
+    stroke: #999 !important;
+  }
+  .fretboard-svg line {
+    stroke: #888 !important;
+  }
+  .fretboard-svg text {
+    fill: #111 !important;
+  }
+  .fretboard-svg .marker-note circle {
+    fill: #eee !important;
+    stroke: #333 !important;
+  }
+  .fretboard-svg .marker-root circle {
+    fill: #e0a458 !important;
+    stroke: #7a5a2a !important;
+  }
+  .fretboard-svg .inlay {
+    fill: #ddd !important;
+  }
+  .tab-svg line {
+    stroke: #888 !important;
+  }
+  .tab-svg text {
+    fill: #111 !important;
+  }
+  .tab-svg .tab-root {
+    fill: #8a5a12 !important;
+  }
+}

@@ -1,0 +1,691 @@
+{
+  "note": "Each group is one chord, played as four eighth notes. Degrees are semitones above the chord root. The final note of the fill should resolve to the next chord.",
+  "fills": [
+    {
+      "id": "pop-axis-1",
+      "progressionId": "pop-axis",
+      "name": "Chord-tone climb",
+      "key": "C",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "C",
+      "description": "Arpeggiate each chord, then use the passing tone on beat four to lean into the next chord.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            0,
+            4,
+            7,
+            12
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            7,
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            12,
+            7,
+            9,
+            7
+          ]
+        }
+      ],
+      "variation": "Try the same shape with a triplet feel on the first two groups."
+    },
+    {
+      "id": "pop-axis-2",
+      "progressionId": "pop-axis",
+      "name": "Descending approach",
+      "key": "C",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "C",
+      "description": "Start high on each chord and walk down. The half-step motion in the last group points back to the tonic.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            12,
+            7,
+            4,
+            2
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            12,
+            7,
+            4,
+            2
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            12,
+            7,
+            3,
+            2
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            12,
+            7,
+            4,
+            2
+          ]
+        }
+      ],
+      "variation": "Play the last two groups legato and let the final note ring."
+    },
+    {
+      "id": "three-chord-pop-1",
+      "progressionId": "three-chord-pop",
+      "name": "Open-string lift",
+      "key": "C",
+      "bars": 2,
+      "startPosition": "p1",
+      "target": "C",
+      "description": "A low-position fill that uses the open strings and a sixth on each major chord.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            7,
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            12,
+            7,
+            4,
+            0
+          ]
+        }
+      ],
+      "variation": "Keep the open strings ringing where possible; mute with the right hand between chords."
+    },
+    {
+      "id": "three-chord-pop-2",
+      "progressionId": "three-chord-pop",
+      "name": "V-to-IV descent",
+      "key": "C",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "C",
+      "description": "A descending line that highlights the V-to-IV move. The last note sits on the fifth of the tonic.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            12,
+            7,
+            4,
+            2
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            12,
+            7,
+            5,
+            4
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            12,
+            9,
+            7,
+            4
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            7,
+            4,
+            2,
+            0
+          ]
+        }
+      ],
+      "variation": "Start the fill on beat two instead of beat one to make it less predictable."
+    },
+    {
+      "id": "three-chord-rock-1",
+      "progressionId": "three-chord-rock",
+      "name": "Dominant climb",
+      "key": "G",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "G",
+      "description": "A broad three-chord fill. Each group climbs the chord and the final group drops back to the root.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            12,
+            7,
+            4,
+            0
+          ]
+        }
+      ],
+      "variation": "Use a light palm mute on the first group and let the last group open up."
+    },
+    {
+      "id": "three-chord-rock-2",
+      "progressionId": "three-chord-rock",
+      "name": "Country turnaround",
+      "key": "G",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "G",
+      "description": "A descending turnaround built from chord tones and one passing tone per chord.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            12,
+            7,
+            11,
+            4
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            12,
+            7,
+            11,
+            4
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            12,
+            9,
+            7,
+            5
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            7,
+            4,
+            2,
+            0
+          ]
+        }
+      ],
+      "variation": "Try this with a shuffle feel and a short slide into the first note."
+    },
+    {
+      "id": "fifties-1",
+      "progressionId": "fifties",
+      "name": "Guide-tone arpeggio",
+      "key": "G",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "G",
+      "description": "A clean arpeggio fill that follows the 50s progression. Each chord is outlined from the root up.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            0,
+            4,
+            7,
+            12
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            0,
+            4,
+            7,
+            12
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        }
+      ],
+      "variation": "Play the same fill an octave higher for a brighter chorus."
+    },
+    {
+      "id": "fifties-2",
+      "progressionId": "fifties",
+      "name": "Relative-minor descent",
+      "key": "G",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "G",
+      "description": "A descending line that emphasizes the vi chord. The final group resolves to the tonic.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            12,
+            7,
+            4,
+            2
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            12,
+            7,
+            3,
+            2
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            12,
+            7,
+            4,
+            2
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            12,
+            9,
+            7,
+            5
+          ]
+        }
+      ],
+      "variation": "Hold the first note of the vi chord a little longer than the others."
+    },
+    {
+      "id": "roots-rock-1",
+      "progressionId": "roots-rock",
+      "name": "Mixolydian climb",
+      "key": "D",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "D",
+      "description": "A roots-rock fill that uses the flat-seven chord. The open strings make the shape feel bigger than it is.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            12,
+            7,
+            4,
+            0
+          ]
+        }
+      ],
+      "variation": "Slide into the flat-seven chord from a half step below."
+    },
+    {
+      "id": "roots-rock-2",
+      "progressionId": "roots-rock",
+      "name": "Flat-seven descent",
+      "key": "D",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "D",
+      "description": "A descending fill that makes the bVII chord the focal point. The last group walks back to the tonic.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            12,
+            7,
+            4,
+            2
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            12,
+            7,
+            4,
+            2
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            12,
+            7,
+            5,
+            4
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            7,
+            4,
+            2,
+            0
+          ]
+        }
+      ],
+      "variation": "Let the open D string ring under the last group."
+    },
+    {
+      "id": "minor-pop-1",
+      "progressionId": "minor-pop",
+      "name": "Minor climb",
+      "key": "Em",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "Em",
+      "description": "A minor-pop fill that climbs each chord. The V chord uses its major third, which is the harmonic-minor color.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            0,
+            4,
+            7,
+            10
+          ]
+        }
+      ],
+      "variation": "Play the last group with a wide vibrato and let it resolve to the tonic."
+    },
+    {
+      "id": "minor-pop-2",
+      "progressionId": "minor-pop",
+      "name": "Relative-major descent",
+      "key": "Em",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "Em",
+      "description": "A descending line that treats the III chord as the release point. The final group descends back to the tonic.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            12,
+            7,
+            3,
+            2
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            12,
+            7,
+            4,
+            2
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            12,
+            7,
+            4,
+            2
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            12,
+            7,
+            4,
+            2
+          ]
+        }
+      ],
+      "variation": "Start on the off-beat and aim for the third of each chord."
+    },
+    {
+      "id": "blues-1",
+      "progressionId": "blues",
+      "name": "Dominant arpeggio",
+      "key": "A",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "A",
+      "description": "A straight dominant-arpeggio fill through a compressed 12-bar. This is the basic vocabulary for blues and rock fills.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            0,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            0,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            0,
+            4,
+            7,
+            10
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            0,
+            4,
+            7,
+            9
+          ]
+        }
+      ],
+      "variation": "Add a chromatic approach a half step below the first note of each group."
+    },
+    {
+      "id": "blues-2",
+      "progressionId": "blues",
+      "name": "Turnaround descent",
+      "key": "A",
+      "bars": 2,
+      "startPosition": "p2",
+      "target": "A",
+      "description": "A descending turnaround fill. The last group outlines the V chord and points back to the I.",
+      "groups": [
+        {
+          "chord": 0,
+          "degrees": [
+            12,
+            10,
+            7,
+            4
+          ]
+        },
+        {
+          "chord": 1,
+          "degrees": [
+            12,
+            10,
+            7,
+            4
+          ]
+        },
+        {
+          "chord": 2,
+          "degrees": [
+            12,
+            10,
+            7,
+            9
+          ]
+        },
+        {
+          "chord": 3,
+          "degrees": [
+            12,
+            10,
+            7,
+            9
+          ]
+        }
+      ],
+      "variation": "Use a triplet feel on the last group; it is the classic turnaround sound."
+    }
+  ]
+}

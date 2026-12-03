@@ -1,0 +1,103 @@
+{
+  "referenceKey": "C",
+  "pairs": [
+    {
+      "id": "p1-p2",
+      "lower": "p1",
+      "upper": "p2",
+      "range": [
+        "C2",
+        "C3"
+      ],
+      "pivotUp": "C3",
+      "pivotDown": "C2",
+      "name": "Pair 1+2 \u2014 C + A",
+      "description": "The C shape and A shape cover the same low octave with different fingerings. This is the best pair for learning that a pitch can have more than one map.",
+      "shiftNote": "Shift at C3 (G string, fret 5) going up, or C2 (A string, fret 3) going down."
+    },
+    {
+      "id": "p2-p3",
+      "lower": "p2",
+      "upper": "p3",
+      "range": [
+        "C2",
+        "C3"
+      ],
+      "pivotUp": "C3",
+      "pivotDown": "C2",
+      "name": "Pair 2+3 \u2014 A + G",
+      "description": "The A shape sits low; the G shape reaches into the middle of the neck. The shared octave makes the hand-off smooth.",
+      "shiftNote": "Shift at C3 (G string, fret 5) going up, or C2 (A string, fret 3) going down."
+    },
+    {
+      "id": "p3-p4",
+      "lower": "p3",
+      "upper": "p4",
+      "range": [
+        "C2",
+        "C3"
+      ],
+      "pivotUp": "C3",
+      "pivotDown": "C2",
+      "name": "Pair 3+4 \u2014 G + E",
+      "description": "The G shape and E shape both live around the middle of the neck. The shift from C3 on the G string to C3 on the D string is the key move.",
+      "shiftNote": "Shift at C3. The G shape finds it on the G string; the E shape finds it on the D string."
+    },
+    {
+      "id": "p4-p5",
+      "lower": "p4",
+      "upper": "p5",
+      "range": [
+        "C3",
+        "F3"
+      ],
+      "pivotUp": "C3",
+      "pivotDown": "C3",
+      "name": "Pair 4+5 \u2014 E + D",
+      "description": "A high-neck pair. The range is C3\u2013F3 because the D shape no longer contains a full octave and the E shape runs out of neck above F3. This pair is about triads, intervals and fill placement.",
+      "shiftNote": "Shift at F3 (G string, fret 10). Both shapes reach it on the same string."
+    },
+    {
+      "id": "p5-p1o",
+      "lower": "p5",
+      "upper": "p1o",
+      "range": [
+        "C3",
+        "G3"
+      ],
+      "pivotUp": "C3",
+      "pivotDown": "C3",
+      "name": "Pair 5+1o \u2014 D + C Octave",
+      "description": "Closes the CAGED loop. The D shape hands off to the C shape one octave above Position 1. The range stays C3\u2013G3 so both shapes have notes to play.",
+      "shiftNote": "Shift at G3 (G string, fret 12). Both shapes reach it on the same string."
+    },
+    {
+      "id": "p1o-p2o",
+      "lower": "p1o",
+      "upper": "p2o",
+      "range": [
+        "C3",
+        "C4"
+      ],
+      "pivotUp": "C4",
+      "pivotDown": "C3",
+      "name": "Pair 1o+2o \u2014 Upper C + A",
+      "description": "The upper-octave version of Pair 1+2. A full octave fits on both basses.",
+      "shiftNote": "Shift at C4 (G string, fret 17) going up, or C3 (A string, fret 15) going down."
+    },
+    {
+      "id": "p2o-p3o",
+      "lower": "p2o",
+      "upper": "p3o",
+      "range": [
+        "C4",
+        "D4"
+      ],
+      "pivotUp": "C4",
+      "pivotDown": "C4",
+      "name": "Pair 2o+3o \u2014 Upper A + G",
+      "description": "A short upper-register pair. The Mustang cannot play the 20th-fret C, so use the G-string C4 as the anchor.",
+      "shiftNote": "Shift at D4 (G string, fret 19). The Mustang can reach this note."
+    }
+  ]
+}

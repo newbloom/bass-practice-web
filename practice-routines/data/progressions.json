@@ -1,0 +1,263 @@
+{
+  "note": "Progressions are harmonic frameworks, not transcriptions. Song references are titles only.",
+  "progressions": [
+    {
+      "id": "pop-axis",
+      "name": "Pop Axis",
+      "roman": "I\u2013V\u2013vi\u2013IV",
+      "display": "I\u2013V\u2013vi\u2013IV",
+      "scale": "major",
+      "keys": [
+        {
+          "key": "C",
+          "chords": [
+            "C",
+            "G",
+            "Am",
+            "F"
+          ]
+        },
+        {
+          "key": "D",
+          "chords": [
+            "D",
+            "A",
+            "Bm",
+            "G"
+          ]
+        }
+      ],
+      "songs": [
+        "Taylor Swift \u2014 Love Story",
+        "Oasis \u2014 Don't Look Back in Anger",
+        "Fall Out Boy \u2014 Sugar We're Going Down (I\u2013IV\u2013vi\u2013IV rotation)"
+      ],
+      "description": "The pop/rock axis. Fills usually target the next chord's third or root, and the IV chord is the natural place to land a melodic idea.",
+      "fills": [
+        "pop-axis-1",
+        "pop-axis-2"
+      ]
+    },
+    {
+      "id": "three-chord-pop",
+      "name": "Three-Chord Pop",
+      "roman": "I\u2013V\u2013IV",
+      "display": "I\u2013V\u2013IV",
+      "scale": "major",
+      "keys": [
+        {
+          "key": "C",
+          "chords": [
+            "C",
+            "G",
+            "F",
+            "C"
+          ]
+        },
+        {
+          "key": "D",
+          "chords": [
+            "D",
+            "A",
+            "G",
+            "D"
+          ]
+        }
+      ],
+      "songs": [
+        "Jimmy Eat World \u2014 The Middle",
+        "Coldplay \u2014 Yellow",
+        "Third Eye Blind \u2014 Semi-Charmed Life",
+        "Tyler Childers \u2014 Feathered Indians"
+      ],
+      "description": "The pop/rock three-chord loop. The V-to-IV move is the strongest place for a fill because it opens the door back to I.",
+      "fills": [
+        "three-chord-pop-1",
+        "three-chord-pop-2"
+      ]
+    },
+    {
+      "id": "three-chord-rock",
+      "name": "Three-Chord Rock",
+      "roman": "I\u2013IV\u2013V",
+      "display": "I\u2013IV\u2013V",
+      "scale": "major",
+      "keys": [
+        {
+          "key": "G",
+          "chords": [
+            "G",
+            "C",
+            "D",
+            "G"
+          ]
+        },
+        {
+          "key": "A",
+          "chords": [
+            "A",
+            "D",
+            "E",
+            "A"
+          ]
+        }
+      ],
+      "songs": [
+        "Steve Miller Band \u2014 The Joker",
+        "Tracy Chapman \u2014 Give Me One Reason",
+        "Turnpike Troubadours \u2014 Every Girl"
+      ],
+      "description": "The rock, country and blues workhorse. Use pentatonic and dominant arpeggio language, and leave space for the vocal.",
+      "fills": [
+        "three-chord-rock-1",
+        "three-chord-rock-2"
+      ]
+    },
+    {
+      "id": "fifties",
+      "name": "Fifties / Doo-Wop",
+      "roman": "I\u2013vi\u2013IV\u2013V",
+      "display": "I\u2013vi\u2013IV\u2013V",
+      "scale": "major",
+      "keys": [
+        {
+          "key": "G",
+          "chords": [
+            "G",
+            "Em",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "key": "E",
+          "chords": [
+            "E",
+            "C#m",
+            "A",
+            "B"
+          ]
+        }
+      ],
+      "songs": [
+        "The Police \u2014 Every Breath You Take",
+        "Hoobastank \u2014 The Reason"
+      ],
+      "description": "The 50s progression. Each chord gets a clear target note, which makes it ideal for guide-tone and arpeggio fills.",
+      "fills": [
+        "fifties-1",
+        "fifties-2"
+      ]
+    },
+    {
+      "id": "roots-rock",
+      "name": "Roots Rock",
+      "roman": "I\u2013bVII\u2013IV",
+      "display": "I\u2013\u266dVII\u2013IV",
+      "scale": "mixolydian",
+      "keys": [
+        {
+          "key": "D",
+          "chords": [
+            "D",
+            "C",
+            "G",
+            "D"
+          ]
+        },
+        {
+          "key": "A",
+          "chords": [
+            "A",
+            "G",
+            "D",
+            "A"
+          ]
+        }
+      ],
+      "songs": [
+        "Tyler Childers \u2014 Whitehouse Road",
+        "The Beatles \u2014 Get Back"
+      ],
+      "description": "Mixolydian color: the flat-seven chord pulls back to the IV. Open strings and slides work especially well here.",
+      "fills": [
+        "roots-rock-1",
+        "roots-rock-2"
+      ]
+    },
+    {
+      "id": "minor-pop",
+      "name": "Minor Pop",
+      "roman": "i\u2013III\u2013VII\u2013IV",
+      "display": "i\u2013III\u2013VII\u2013IV",
+      "scale": "naturalMinor",
+      "keys": [
+        {
+          "key": "Em",
+          "chords": [
+            "Em",
+            "G",
+            "D",
+            "A"
+          ]
+        },
+        {
+          "key": "Am",
+          "chords": [
+            "Am",
+            "C",
+            "G",
+            "D"
+          ]
+        }
+      ],
+      "songs": [
+        "Oasis \u2014 Wonderwall",
+        "Don Henley \u2014 The Boys of Summer (related i\u2013VI\u2013VII motion)",
+        "Pink Floyd \u2014 Comfortably Numb (related minor motion)"
+      ],
+      "description": "Minor pop. The relative major is the release point, so fills often climb from the minor third to the major third of the next chord.",
+      "fills": [
+        "minor-pop-1",
+        "minor-pop-2"
+      ]
+    },
+    {
+      "id": "blues",
+      "name": "12-Bar Blues",
+      "roman": "I7\u2013IV7\u2013I7\u2013V7",
+      "display": "compressed I7\u2013IV7\u2013I7\u2013V7",
+      "scale": "mixolydian",
+      "keys": [
+        {
+          "key": "A",
+          "chords": [
+            "A7",
+            "D7",
+            "A7",
+            "E7"
+          ]
+        },
+        {
+          "key": "E",
+          "chords": [
+            "E7",
+            "A7",
+            "E7",
+            "B7"
+          ]
+        }
+      ],
+      "songs": [
+        "Tracy Chapman \u2014 Give Me One Reason",
+        "Jimi Hendrix \u2014 Voodoo Child (Slight Return)",
+        "Bill Withers \u2014 Ain't No Sunshine (minor blues feel)"
+      ],
+      "description": "The foundation of bass fill language. Practise shuffles, dominant arpeggios, chromatic approaches and turnarounds.",
+      "fills": [
+        "blues-1",
+        "blues-2"
+      ]
+    }
+  ]
+}
