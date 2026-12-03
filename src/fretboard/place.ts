@@ -44,6 +44,7 @@ export function placePitches(
   pitches: number[],
   instrument: Instrument,
   window: PositionWindow,
+  options: { avoidOpen?: boolean } = {},
 ): PlacedNote[] {
   const wholeNeck: PositionWindow = { start: 0, end: instrument.frets }
   let prevString = 0
@@ -51,6 +52,10 @@ export function placePitches(
 
   return pitches.map((midi) => {
     let candidates = candidatesFor(midi, instrument, window)
+    if (options.avoidOpen) {
+      const stopped = candidates.filter((candidate) => candidate.fret > 0)
+      if (stopped.length > 0) candidates = stopped
+    }
     if (candidates.length === 0) candidates = candidatesFor(midi, instrument, wholeNeck)
     if (candidates.length === 0) {
       // Pitch is below the instrument's range; clamp to the lowest string.

@@ -241,7 +241,7 @@ export function Exercise() {
     return (
       <div className="rounded-xl border border-zinc-800 p-10 text-center">
         <p className="text-zinc-400">That exercise could not be found.</p>
-        <Link to="/" className="mt-3 inline-block text-sm text-brass">
+        <Link to="/drills" className="mt-3 inline-block text-sm text-brass">
           ← Back to the library
         </Link>
       </div>
@@ -368,7 +368,7 @@ export function Exercise() {
       <header className="no-print flex flex-wrap items-start justify-between gap-4">
         <div>
           <Link
-            to="/"
+            to="/drills"
             className="text-xs font-medium uppercase tracking-wide text-zinc-500 transition hover:text-brass"
           >
             ← Library
